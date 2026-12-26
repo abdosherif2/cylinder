@@ -74,7 +74,7 @@ footer{padding:24px max(20px,calc((100% - 1080px)/2));font-size:16px;color:var(-
 <section><div class="w">
 <div class="place"><div class="view rise"><div class="pic"><img id="pan" src="view.jpg" width="900" height="600" alt="The Cylinder and the ITC building from above, with the Iconic Tower on the skyline"></div><span style="left:22%;top:5%">Iconic Tower</span><span style="left:58%;top:40%">The Cylinder</span></div>
 <div class="rise"><h2>The Iconic Tower on your skyline</h2><dl><div><dt>In front</dt><dd>Al Amal Axis</dd></div><div><dt>Behind</dt><dd>Ministries Axis</dd></div><div><dt>Beside</dt><dd>Al Amal Square, between R2 and R3, New Capital</dd></div></dl></div></div>
-<div class="facts rise"><div><b>9</b>floors</div><div><b>1,300</b>m² a floor, approx.</div><div><b>4</b>elevators</div></div>
+<div class="facts rise"><div><b>9</b>floors</div><div><b>13,000</b>m² in total, approx.</div><div><b>4</b>elevators</div></div>
 </div></section>
 <section class="end"><svg class="wave top" viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45C200 0 400 0 600 45S1000 90 1200 45S1600 0 1800 45S2200 90 2400 45V91H0Z"/></svg><svg class="wave " viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45C200 0 400 0 600 45S1000 90 1200 45S1600 0 1800 45S2200 90 2400 45V91H0Z"/></svg><div class="w"><h2 class="rise">Want to see it for yourself?</h2><p>Send me your plan and ask me anything about the building.</p><a class="btn" href="https://wa.me/201222137631" target="_blank" rel="noopener">Get the details on WhatsApp</a><p class="hand">Work Smart, Not Hard.</p></div></section>
 </main>
@@ -87,7 +87,7 @@ const floors=L.slice(1).map((b,i)=>{const a=L[i],p=document.createElementNS(NS,'
 let ready=false;
 /* the team slider is a wave */
 const wy=t=>24-9*Math.sin(t*Math.PI*4),wave=t=>{let d='M0 '+wy(0);for(let x=1;x<=t*100;x++)d+=`L${x} ${wy(x/100).toFixed(2)}`;return d+`L${t*100} ${wy(t).toFixed(2)}`};$('track').setAttribute('d',wave(1));
-function plan(){const p=+$('team').value,k=Math.ceil(p*12/1300),name=$('name').value.trim();
+function plan(){const p=+$('team').value,k=Math.ceil(p*12*9/13000),name=$('name').value.trim();
  $('n').textContent=p;const t0=(p-10)/960;$('fill').setAttribute('d',wave(t0));$('dot').style.left=`calc(14px + ${t0}*(100% - 28px))`;$('dot').style.top=wy(t0)+'px';$('result').textContent=`You need about ${k} of 9 floors.`;
  if(ready)floors.forEach((f,i)=>{f.style.transitionDelay=Math.abs(i-k)*30+'ms';f.classList.toggle('on',i<k)});
  const s=$('sign');s.textContent=name||'YOUR COMPANY';s.setAttribute('font-size',26);const w0=s.getComputedTextLength(),z=Math.min(26,26*225/w0),w=w0*z/26+28;s.setAttribute('font-size',z);$('plate').setAttribute('x',239-w/2);$('plate').setAttribute('width',w);
@@ -95,7 +95,7 @@ function plan(){const p=+$('team').value,k=Math.ceil(p*12/1300),name=$('name').v
  document.querySelectorAll('.btn').forEach(a=>a.href='https://wa.me/201222137631?text='+encodeURIComponent(t))}
 $('name').oninput=$('team').oninput=plan;plan();document.fonts.ready.then(plan);
 /* entrance: the floors light one by one */
-addEventListener('load',()=>setTimeout(()=>{ready=true;const k=Math.ceil($('team').value*12/1300);floors.forEach((f,i)=>{f.style.transitionDelay=i*220+'ms';f.classList.toggle('on',i<k)})},600));
+addEventListener('load',()=>setTimeout(()=>{ready=true;const k=Math.ceil($('team').value*12*9/13000);floors.forEach((f,i)=>{f.style.transitionDelay=i*220+'ms';f.classList.toggle('on',i<k)})},600));
 /* the photo follows the visitor */
 addEventListener('pointermove',e=>{if(!still)$('move').style.transform=`scale(1.03) translate(${(.5-e.clientX/innerWidth)*14}px,${(.5-e.clientY/innerHeight)*10}px)`},{passive:true});
 const pan=()=>{if(still)return;const r=$('pan').parentNode.getBoundingClientRect(),t=Math.min(1,Math.max(0,1-r.top/innerHeight));$('pan').style.transform=`scale(${1.22-.22*t})`};addEventListener('scroll',pan,{passive:true});pan();
