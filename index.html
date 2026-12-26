@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cylinder: what if this were your HQ?</title>
+<meta name="description" content="Put your company name on the building and see how many floors your team needs.">
+<meta name="theme-color" content="#f4efe5">
+<meta property="og:title" content="What if this were your HQ?">
+<meta property="og:description" content="Put your company name on the building and see how many floors your team needs.">
+<meta property="og:image" content="https://abdosherif2.github.io/cylinder/cylinder.jpg">
+<meta property="og:url" content="https://abdosherif2.github.io/cylinder/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2310253d'/><path d='M8 9v14c0 2 16 2 16 0V9' fill='%23c9a36a'/><ellipse cx='16' cy='9' rx='8' ry='3' fill='%23f4efe5'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Caveat+Brush&family=IBM+Plex+Sans+Arabic:wght@700&display=swap">
+<style>
+:root{--navy:#10253d;--cream:#f4efe5;--ink:#252525;--gold:#c9a36a;--olive:#5c6651;--sand:#ddd3c1;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--cream);color:var(--ink);font:500 18px/1.5 Manrope,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2{color:var(--navy);font-weight:800;line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+.hand{font-family:'Caveat Brush',cursive;font-size:25px;line-height:1.1;color:var(--navy)}.end h2{color:var(--cream)}.end .hand{color:var(--gold);font-size:30px}
+h1 span{white-space:nowrap;position:relative;z-index:0}h1 svg{position:absolute;z-index:-1;left:-3%;top:16%;width:106%;height:84%;fill:var(--gold);opacity:.55}
+h1{font-size:clamp(32px,4.6vw,64px)}h2{font-size:clamp(30px,4vw,50px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wave{position:absolute;left:0;bottom:-2px;width:200%;height:clamp(40px,6vw,84px);display:block;fill:var(--cream);animation:drift 16s linear infinite}.wave.top{bottom:auto;top:-2px;transform:scaleY(-1);animation-name:drift2}
+@keyframes drift{to{transform:translateX(-50%)}}@keyframes drift2{from{transform:scaleY(-1)}to{transform:translateX(-50%) scaleY(-1)}}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px 30px;border-radius:999px;background:var(--navy);color:var(--cream);font-weight:700;text-decoration:none;transition:transform .3s var(--ease),background-color .2s}
+.btn:hover{transform:translateY(-3px)}.end .btn{background:var(--gold);color:var(--navy)}.btn:active{transform:scale(.98)}
+header{background:var(--cream);display:grid;position:relative;overflow:hidden;padding-bottom:clamp(40px,6vw,84px)}
+#scene{overflow:hidden;background:var(--cream);height:250px;position:relative}
+#scene>svg:first-child{display:block;width:100%;height:calc(100% - 2px)}#scene .wave{height:38px}image,.pic{filter:saturate(.58) brightness(1.03)}.side{display:none}
+#move{transform-box:view-box;transform-origin:50% 50%;transform:scale(1.03);transition:transform .8s var(--ease)}
+.floor{fill:url(#glow);opacity:0;transition:opacity .45s}.floor.on{opacity:1}
+#board{transition:transform .6s var(--ease)}
+.panel{padding:20px;display:grid;gap:14px;align-content:center}
+label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-bottom:6px}
+output{font-weight:800;font-size:22px;color:var(--navy)}
+input[type=text]{width:100%;min-height:50px;padding:8px 22px;border:0;border-radius:999px;background:#ffffff;box-shadow:inset 0 0 0 2px var(--sand);color:var(--navy);font:inherit}
+.slide{position:relative;height:48px}.slide svg{position:absolute;left:14px;top:0;width:calc(100% - 28px);height:48px;overflow:visible;fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}#track{stroke:var(--sand)}#fill{stroke:var(--gold)}#dot{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 7px var(--navy);pointer-events:none}
+input[type=range]{position:absolute;inset:0;width:100%;height:48px;margin:0;appearance:none;-webkit-appearance:none;background:none;border-radius:999px;cursor:pointer}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:48px;background:none}input[type=range]::-moz-range-thumb{width:28px;height:48px;background:none;border:0}
+#result{font-weight:800;font-size:20px;color:var(--navy)}
+main>section:first-child,footer{position:relative;z-index:3;margin-top:-2px;background:var(--cream)}
+.w{max-width:1120px;margin:auto;padding:64px 20px}
+.view{position:relative;aspect-ratio:3/2}.pic{width:100%;height:100%;overflow:hidden;clip-path:url(#soft)}.view img{display:block;width:100%;height:100%;object-fit:cover}
+.view span{position:absolute;background:var(--cream);font-weight:700;padding:4px 16px;border-radius:999px;font-size:16px;white-space:nowrap}
+.place{display:grid;gap:28px}
+dl{margin-top:20px}dl div{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:9px 0}dt{color:var(--olive)}dd{font-weight:700;color:var(--navy)}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px;margin-top:52px}.facts b{display:block;font-size:clamp(28px,5vw,58px);font-weight:800;letter-spacing:-.03em;color:var(--navy);line-height:1.15}
+.end{z-index:2;margin-top:-2px;background:var(--navy);color:var(--cream);position:relative;overflow:hidden}.end .w{padding-top:clamp(100px,12vw,150px);padding-bottom:clamp(100px,12vw,150px);display:grid;gap:18px;justify-items:start}
+footer{padding:24px max(20px,calc((100% - 1080px)/2));font-size:16px;color:var(--olive)}footer p+p{margin-top:8px}
+.js .rise{transform:translateY(36px)}.js .rise.in{transform:none;transition:transform .9s var(--ease)}
+@media(min-width:900px){header{grid-template-columns:minmax(400px,1fr) 1.25fr;min-height:min(100svh,780px)}#scene{order:2;height:auto;margin-left:-3px;margin-bottom:calc(-1*clamp(40px,6vw,84px))}#scene>svg:first-child{width:calc(100% - 12px);height:100%;margin-left:12px}#scene .wave{display:none}#scene .side{display:block;position:absolute;left:-1px;top:0;width:110px;height:100%;fill:var(--cream)}.panel{padding:40px 48px 40px max(20px,calc((100vw - 1120px)/2));gap:20px}.place{grid-template-columns:1.35fr 1fr;gap:56px;align-items:center}}
+@media(min-width:600px) and (max-width:899px){#scene{height:500px}}
+@media(prefers-reduced-motion:reduce){.btn,#move{transition:none}.wave{animation:none}.js .rise,.js .rise.in{transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header>
+<div id="scene"><svg viewBox="0 0 640 531" preserveAspectRatio="xMinYMin slice" role="img" aria-label="Drone photo of the Cylinder, a round blue glass building, with the Iconic Tower behind it"><defs><linearGradient id="glow" gradientUnits="userSpaceOnUse" x1="118" x2="360" y1="0" y2="0"><stop stop-color="#c9a36a" stop-opacity=".72"/><stop offset=".5" stop-color="#e8cd97" stop-opacity=".88"/><stop offset="1" stop-color="#c9a36a" stop-opacity=".76"/></linearGradient><clipPath id="soft" clipPathUnits="objectBoundingBox"><path d="M.04 .08C.25 -.02 .45 .07 .62 .03S.95 0 .98 .12S.96 .4 .985 .6S1 .93 .9 .96S.6 .94 .42 .975S.06 1.02 .025 .88S.04 .6 .015 .42S0 .13 .04 .08Z"/></clipPath></defs><g id="move"><image href="cylinder.jpg" width="640" height="531"/><g id="floors"></g><g id="board"><path d="M205 94q-9 11 0 22M273 94q9 11 0 22" fill="none" stroke="#10253d" stroke-width="4" stroke-linecap="round"/><rect id="plate" y="64" height="36" rx="18" fill="#10253d"/><text id="sign" x="239" y="90" text-anchor="middle" fill="#c9a36a" font-weight="800" font-family="Manrope,IBM Plex Sans Arabic,sans-serif">YOUR COMPANY</text></g></g></svg><svg class="wave " viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45C200 0 400 0 600 45S1000 90 1200 45S1600 0 1800 45S2200 90 2400 45V91H0Z"/></svg><svg class="side" viewBox="0 0 120 800" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H78C18 130 118 260 62 400S14 690 120 775V800H0Z"/></svg></div>
+<div class="panel">
+<p class="hand">Abdelrahman Sherif</p>
+<h1>What if this were <span>your HQ?<svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26C50 4 98 18 146 11S252 2 290 16C304 30 290 52 296 63C262 80 206 66 158 73S46 82 12 68C-4 56 14 42 6 26Z"/></svg></span></h1>
+<p>Add your company and team size. Watch your floors light up.</p>
+<div><label for="name">Company name</label><input type="text" id="name" maxlength="24" autocomplete="organization"></div>
+<div><label for="team">People in the office <output id="n" for="team">250</output></label><div class="slide"><svg viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true"><path id="track" vector-effect="non-scaling-stroke"/><path id="fill" vector-effect="non-scaling-stroke"/></svg><span id="dot"></span><input type="range" id="team" min="10" max="970" step="10" value="250"></div></div>
+<p id="result" aria-live="polite"></p>
+<a class="btn" href="https://wa.me/201222137631" target="_blank" rel="noopener">Get the details on WhatsApp</a>
+</div>
+<svg class="wave " viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45C200 0 400 0 600 45S1000 90 1200 45S1600 0 1800 45S2200 90 2400 45V91H0Z"/></svg>
+</header>
+<main>
+<section><div class="w">
+<div class="place"><div class="view rise"><div class="pic"><img id="pan" src="view.jpg" width="900" height="600" alt="The Cylinder and the ITC building from above, with the Iconic Tower on the skyline"></div><span style="left:22%;top:5%">Iconic Tower</span><span style="left:58%;top:40%">The Cylinder</span></div>
+<div class="rise"><h2>The Iconic Tower on your skyline</h2><dl><div><dt>In front</dt><dd>Al Amal Axis</dd></div><div><dt>Behind</dt><dd>Ministries Axis</dd></div><div><dt>Beside</dt><dd>Al Amal Square, between R2 and R3, New Capital</dd></div></dl></div></div>
+<div class="facts rise"><div><b>9</b>floors</div><div><b>1,300</b>m² a floor, approx.</div><div><b>4</b>elevators</div></div>
+</div></section>
+<section class="end"><svg class="wave top" viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45C200 0 400 0 600 45S1000 90 1200 45S1600 0 1800 45S2200 90 2400 45V91H0Z"/></svg><svg class="wave " viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45C200 0 400 0 600 45S1000 90 1200 45S1600 0 1800 45S2200 90 2400 45V91H0Z"/></svg><div class="w"><h2 class="rise">Want to see it for yourself?</h2><p>Send me your plan and ask me anything about the building.</p><a class="btn" href="https://wa.me/201222137631" target="_blank" rel="noopener">Get the details on WhatsApp</a><p class="hand">Work Smart, Not Hard.</p></div></section>
+</main>
+<footer><p>Floors are a rough estimate at 12 m² a person. The view changes with the floor and side.</p><p>Drone photos were taken while work was going on.</p><p>Abdelrahman Sherif. I work on ITC with Dahab. This is my page, not the company's official site.</p></footer>
+<script>
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* floor lines traced on the photo, top to bottom: left edge, middle, right edge */
+const L=[[127,121,123],[149,148,147],[173,174,173],[198,200,199],[223,226,224],[247,253,249],[272,279,274],[296,305,297],[318,331,321],[345,360,348]],q=([l,m,r])=>2*m-(l+r)/2;
+const floors=L.slice(1).map((b,i)=>{const a=L[i],p=document.createElementNS(NS,'path');p.setAttribute('class','floor');p.setAttribute('d',`M118 ${a[0]+2}Q239 ${q(a)+2} 360 ${a[2]+2}V${b[2]-2}Q239 ${q(b)-2} 118 ${b[0]-2}Z`);$('floors').append(p);return p}).reverse();
+let ready=false;
+/* the team slider is a wave */
+const wy=t=>24-9*Math.sin(t*Math.PI*4),wave=t=>{let d='M0 '+wy(0);for(let x=1;x<=t*100;x++)d+=`L${x} ${wy(x/100).toFixed(2)}`;return d+`L${t*100} ${wy(t).toFixed(2)}`};$('track').setAttribute('d',wave(1));
+function plan(){const p=+$('team').value,k=Math.ceil(p*12/1300),name=$('name').value.trim();
+ $('n').textContent=p;const t0=(p-10)/960;$('fill').setAttribute('d',wave(t0));$('dot').style.left=`calc(14px + ${t0}*(100% - 28px))`;$('dot').style.top=wy(t0)+'px';$('result').textContent=`You need about ${k} of 9 floors.`;
+ if(ready)floors.forEach((f,i)=>{f.style.transitionDelay=Math.abs(i-k)*30+'ms';f.classList.toggle('on',i<k)});
+ const s=$('sign');s.textContent=name||'YOUR COMPANY';s.setAttribute('font-size',26);const w0=s.getComputedTextLength(),z=Math.min(26,26*225/w0),w=w0*z/26+28;s.setAttribute('font-size',z);$('plate').setAttribute('x',239-w/2);$('plate').setAttribute('width',w);
+ const t=`Hello Abdelrahman, I'd like the details of the Cylinder.${name?'\nCompany: '+name:''}\nPeople: ${p}\nFloors: about ${k} of 9`;
+ document.querySelectorAll('.btn').forEach(a=>a.href='https://wa.me/201222137631?text='+encodeURIComponent(t))}
+$('name').oninput=$('team').oninput=plan;plan();document.fonts.ready.then(plan);
+/* entrance: the floors light one by one */
+addEventListener('load',()=>setTimeout(()=>{ready=true;const k=Math.ceil($('team').value*12/1300);floors.forEach((f,i)=>{f.style.transitionDelay=i*220+'ms';f.classList.toggle('on',i<k)})},600));
+/* the photo follows the visitor */
+addEventListener('pointermove',e=>{if(!still)$('move').style.transform=`scale(1.03) translate(${(.5-e.clientX/innerWidth)*14}px,${(.5-e.clientY/innerHeight)*10}px)`},{passive:true});
+const pan=()=>{if(still)return;const r=$('pan').parentNode.getBoundingClientRect(),t=Math.min(1,Math.max(0,1-r.top/innerHeight));$('pan').style.transform=`scale(${1.22-.22*t})`};addEventListener('scroll',pan,{passive:true});pan();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rise').forEach(e=>io.observe(e));
+</script>
+</body></html>
